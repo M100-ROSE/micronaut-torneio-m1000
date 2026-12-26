@@ -1,0 +1,11 @@
+micronaut:
+  application:
+    name: micronaut-torneio-m1000
+  server:
+    port: 8080
+
+# O contrato da API expoe campos nulos de proposito (ex.: pretasId=null no bye, resultado=null
+# antes do resultado, jogadores=[] recem-criado). O padrao do Micronaut (NON_EMPTY) omitia esses
+# campos; ALWAYS mantem o JSON fiel ao contrato documentado no README.
+jackson:
+  serialization-inclusion: ALWAYS
