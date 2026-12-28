@@ -1,6 +1,6 @@
 package com.bebel.torneio.web;
 
-import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.micronaut.context.annotation.Replaces;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpResponse;
@@ -18,10 +18,10 @@ import java.util.Map;
  */
 @Singleton
 @Replaces(JacksonExceptionHandler.class)
-public class TratadorDeJsonInvalido implements ExceptionHandler<JacksonException, HttpResponse<?>> {
+public class TratadorDeJsonInvalido implements ExceptionHandler<JsonProcessingException, HttpResponse<?>> {
 
     @Override
-    public HttpResponse<?> handle(HttpRequest request, JacksonException erro) {
+    public HttpResponse<?> handle(HttpRequest request, JsonProcessingException erro) {
         return HttpResponse.status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("erro", "corpo JSON invalido"));
     }
